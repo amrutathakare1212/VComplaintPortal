@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Citizen Portal | Village Complaint Portal</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="citizen-page">
+    <header class="hero">
+      <div class="topbar">
+        <a class="brand" href="index.html">Village Complaint Portal</a>
+        <nav class="nav-links">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="admin.html">Admin</a>
+          <a class="nav-link" href="about.html">About Us</a>
+          <a class="nav-link active" href="citizen-portal.html">Citizen Portal</a>
+          <a class="nav-link" href="notices.html">Notices</a>
+          <a class="nav-link" href="documents.html">Documents</a>
+        </nav>
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow">Citizen services</p>
+        <h1>Citizen Portal</h1>
+        <p class="hero-text">Residents can register complaints, check status, and stay informed about village matters.</p>
+        <div class="user-info" id="userInfo" style="margin-top: 1rem; padding: 0.8rem; background: rgba(255,255,255,0.12); border-radius: 8px; color: white;">
+          <span id="userDisplay">Loading...</span>
+          <a href="#" id="logoutBtn" style="color: var(--accent); margin-left: 1rem;">Logout</a>
+        </div>
+      </div>
+    </header>
+    <main class="container">
+      <section class="cards">
+        <article class="card">
+          <h2>Register Complaint</h2>
+          <form class="portal-form" id="complaintForm">
+            <input id="userName" type="text" placeholder="Your Name" required />
+            <input id="userPhone" type="tel" placeholder="Phone Number" required />
+            <select id="complaintCategory" required>
+              <option value="">Select category</option>
+              <option>Water Supply</option>
+              <option>Road Repair</option>
+              <option>Electricity</option>
+              <option>Sanitation</option>
+              <option>Other</option>
+            </select>
+            <textarea id="complaintDescription" rows="4" placeholder="Describe your complaint" required></textarea>
+            <button type="submit">Submit Complaint</button>
+          </form>
+          <div id="complaintMsg" class="status-box" style="display:none; margin-top: 1rem;"></div>
+        </article>
+
+        <article class="card">
+          <h2>Check Complaint Status</h2>
+          <form class="portal-form" id="statusForm">
+            <input type="text" placeholder="Complaint ID" required />
+            <button type="submit">Track Status</button>
+          </form>
+          <div class="status-box" id="statusBox"><strong>Sample update:</strong> Your complaint is currently under review.</div>
+        </article>
+      </section>
+    </main>
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+      // Check if user is logged in on page load
+      function initCitizenPortal() {
+        const user = getCurrentUser();
+        if (!user) {
+          window.location.href = 'login.html';
+          return;
+        }
+
+        // Display logged-in user
+        document.getElementById('userDisplay').textContent = 'Logged in as: ' + user.username + ' (' + user.id + ')';
+        
+        // Pre-fill form with user data
+        document.getElementById('userName').value = user.username;
+        document.getElementById('userPhone').value = user.phone || '';
+      }
+
+      // Logout functionality
+      document.getElementById('logoutBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        logoutUser();
+        window.location.href = 'login.html';
+      });
+
+      // Initialize portal on load
+      window.addEventListener('DOMContentLoaded', initCitizenPortal);
+    </script>

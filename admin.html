@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin | Village Complaint Portal</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="topbar">
+        <a class="brand" href="index.html">Village Complaint Portal</a>
+        <nav class="nav-links">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link active" href="admin.html">Admin</a>
+          <a class="nav-link" href="about.html">About Us</a>
+          <a class="nav-link" href="citizen-portal.html">Citizen Portal</a>
+          <a class="nav-link" href="notices.html">Notices</a>
+          <a class="nav-link" href="documents.html">Documents</a>
+        </nav>
+      </div>
+
+      <div class="hero-content">
+        <p class="eyebrow">Administrative control panel</p>
+        <h1>Admin Complaint Management</h1>
+        <p class="hero-text">View all registered complaints and change their status between Pending, In Progress, and Solved.</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>Complaint List</h2>
+        <div class="admin-note">Only administrators can update these records.</div>
+        <table class="complaints-table" id="complaintsTable">
+          <thead>
+            <tr>
+              <th>Complaint ID</th>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Category</th>
+              <th>Details</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

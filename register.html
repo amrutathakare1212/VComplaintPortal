@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account | Village Complaint Portal</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="login-page">
+    <header class="hero">
+      <div class="topbar">
+        <a class="brand" href="index.html">Village Complaint Portal</a>
+        <nav class="nav-links">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="admin.html">Admin</a>
+          <a class="nav-link" href="about.html">About Us</a>
+          <a class="nav-link" href="citizen-portal.html">Citizen Portal</a>
+          <a class="nav-link" href="notices.html">Notices</a>
+          <a class="nav-link" href="documents.html">Documents</a>
+        </nav>
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow">Create Account</p>
+        <h1>Create your village account</h1>
+        <p class="hero-text">Register a new citizen account to submit complaints and track status.</p>
+      </div>
+    </header>
+    <main class="container">
+      <section class="card login-card">
+        <h2>Create Account</h2>
+        <form class="portal-form" id="registerForm">
+          <input id="regUsername" type="text" placeholder="Username" required />
+          <input id="regEmail" type="email" placeholder="Email Address" required />
+          <input id="regPhone" type="tel" placeholder="Phone Number" required />
+          <input id="regPassword" type="password" placeholder="Password" required />
+          <input id="regConfirmPassword" type="password" placeholder="Confirm Password" required />
+          <button type="submit">Create Account</button>
+        </form>
+        <div id="registerMsg" class="status-box" style="display:none"></div>
+        <p style="margin-top: 1rem; text-align: center; font-size: 0.95rem; color: #4a4a4a;">
+          Already have an account? <a href="login.html">Login here</a>.
+        </p>
+      </section>
+    </main>
+    <script src="auth.js"></script>
+    <script>
+      const registerForm = document.getElementById('registerForm');
+      const registerMsg = document.getElementById('registerMsg');
+
+      registerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const username = document.getElementById('regUsername').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const phone = document.getElementById('regPhone').value.trim();
+        const password = document.getElementById('regPassword').value.trim();
+        const confirmPassword = document.getElementById('regConfirmPassword').value.trim();
+
+        const result = registerUser(username, email, phone, password, confirmPassword);
+        registerMsg.style.display = 'block';
+        registerMsg.innerHTML = '<strong>' + (result.success ? 'Success' : 'Error') + ':</strong> ' + result.message;
+
+        if (result.success) {
+          registerForm.reset();
+          setTimeout(() => { window.location.href = 'login.html'; }, 1200);
+        }
+      });
+    </script>
+  </body>
+</html>
